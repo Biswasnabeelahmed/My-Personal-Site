@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biswas Nabeel Ahmed 🤨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; overflow-x: hidden; color: #111;
+    font-family: "Comic Neue", "Comic Sans MS", cursive;
+    background:
+      radial-gradient(circle, rgba(0,0,0,.12) 1.5px, transparent 2px) 0 0 / 18px 18px,
+      repeating-conic-gradient(from 0deg at 50% 30vh, #ffe14d 0 10deg, #ffd000 10deg 20deg);
+    background-attachment: fixed;
+  }
+  .bangers { font-family: "Bangers", "Comic Sans MS", cursive; font-weight: 400; letter-spacing: .03em; }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100dvh; display: grid; place-items: center; padding: 5rem 1rem 3rem; position: relative; }
+  .sticker {
+    position: relative; text-align: center;
+    background: #fff; border: 5px solid #111; border-radius: 1.5rem;
+    padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.5rem, 6vw, 4rem) clamp(2rem, 5vw, 3.5rem);
+    box-shadow: 12px 12px 0 #111;
+    transform: rotate(-3deg);
+    animation: pop 700ms cubic-bezier(.34, 1.8, .5, 1) both, bob 3s 700ms ease-in-out infinite alternate;
+  }
+  .face {
+    position: absolute; top: 0; left: 50%;
+    font-size: clamp(4rem, 12vw, 7rem); line-height: 1;
+    transform: translate(-50%, -62%) rotate(8deg);
+    filter: drop-shadow(5px 5px 0 #111);
+    cursor: pointer; user-select: none;
+    animation: sus 2.2s ease-in-out infinite;
+  }
+  .face.spin { animation: spin 600ms cubic-bezier(.34, 1.6, .5, 1); }
+  h1 {
+    margin: 0; line-height: 1; font-size: clamp(2.6rem, 9vw, 6rem); color: #ff3d7f;
+    -webkit-text-stroke: 3px #111; paint-order: stroke fill;
+    text-shadow: 4px 4px 0 #111, 7px 7px 0 #3dd6ff;
+  }
+  h1 .l1 { font-size: 1.5em; }
+  h1 .l2 { color: #7c4dff; }
+  h1 .w { white-space: nowrap; }
+  h1 .ch { display: inline-block; animation: wave 1.6s ease-in-out infinite; }
+  .scroll {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    font-size: 1.4rem; white-space: nowrap; animation: nudge 1.2s ease-in-out infinite;
+  }
+
+  /* ---------- sections ---------- */
+  section.block { max-width: 66rem; margin: 0 auto; padding: 4rem 1rem; }
+  h2 {
+    text-align: center; margin: 0 0 3rem; font-size: clamp(2.2rem, 7vw, 4rem); color: #fff;
+    -webkit-text-stroke: 2px #111; paint-order: stroke fill; text-shadow: 4px 4px 0 #111;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2.5rem; }
+  .card {
+    --r: -2deg; --bg: #ff8fb8;
+    background: var(--bg); border: 4px solid #111; border-radius: 1.25rem;
+    padding: 1.4rem 1.5rem 1.6rem; box-shadow: 8px 8px 0 #111;
+    transform: rotate(var(--r));
+    transition: transform 300ms cubic-bezier(.34, 1.8, .5, 1), box-shadow 300ms;
+  }
+  .card:nth-child(4n+2) { --bg: #8fe3ff; --r: 2deg; }
+  .card:nth-child(4n+3) { --bg: #b9a3ff; --r: 1.5deg; }
+  .card:nth-child(4n+4) { --bg: #9dffb0; --r: -1.5deg; }
+  .card .emoji { font-size: 2.8rem; line-height: 1; display: block; filter: drop-shadow(3px 3px 0 #111); }
+  .card .label {
+    display: inline-block; margin: .9rem 0 .5rem; padding: .2rem .7rem;
+    background: #111; color: #fff; border-radius: 999px; font-size: 1.05rem;
+  }
+  .card p { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+  .card small { display: block; margin-top: .6rem; font-size: 1rem; line-height: 1.35; opacity: .75; }
+
+  /* cards wobble in as you scroll to them */
+  .reveal { opacity: 0; transform: translateY(3rem) rotate(calc(var(--r) * -3)); }
+  .reveal.in { opacity: 1; transform: rotate(var(--r)); transition: opacity 500ms, transform 700ms cubic-bezier(.34, 1.8, .5, 1); }
+  .card.in:hover { transform: rotate(0deg) scale(1.04); box-shadow: 12px 12px 0 #111; transition-delay: 0ms !important; }
+
+  /* ---------- contact ---------- */
+  .contact { text-align: center; padding-bottom: 6rem; }
+  .contact .sticker { display: inline-block; max-width: 36rem; transform: rotate(1.5deg); animation: none; }
+  .contact p { font-size: 1.3rem; margin: 0 0 1.5rem; }
+  .mail { font-size: 1.15rem; word-break: break-all; margin-bottom: 1.75rem !important; }
+  .btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .btn {
+    font: inherit; font-family: "Bangers", "Comic Sans MS", cursive; letter-spacing: .04em; font-size: 1.4rem;
+    padding: .7rem 1.4rem; border: 4px solid #111; border-radius: 999px; cursor: pointer;
+    box-shadow: 5px 5px 0 #111; text-decoration: none; color: #111;
+    transition: transform 250ms cubic-bezier(.34, 1.8, .5, 1), box-shadow 150ms;
+  }
+  .btn:active { box-shadow: 1px 1px 0 #111; }
+  .btn.real { background: #3dd6ff; }
+  .btn.real:hover { transform: translateY(-3px) rotate(-2deg); }
+  .btn.runaway { background: #ff3d7f; color: #fff; -webkit-text-stroke: 1px #111; paint-order: stroke fill; }
+  .mailform { display: grid; gap: 1rem; text-align: left; }
+  .mailform label { display: grid; gap: .35rem; font-family: "Bangers", "Comic Sans MS", cursive; letter-spacing: .04em; font-size: 1.1rem; }
+  .mailform input, .mailform textarea {
+    font: inherit; font-family: "Comic Neue", "Comic Sans MS", cursive; font-size: 1.05rem; letter-spacing: 0;
+    padding: .7rem .9rem; border: 3px solid #111; border-radius: .9rem; background: #fffbe6;
+    box-shadow: 4px 4px 0 #111; resize: vertical; width: 100%;
+  }
+  .mailform input:focus, .mailform textarea:focus { outline: none; background: #fff; box-shadow: 4px 4px 0 #7c4dff; }
+  .mailform .btns { margin-top: .5rem; }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .honey { position: absolute; left: -9999px; }
+  .status { margin: 1.25rem 0 0 !important; font-size: 1.1rem !important; min-height: 1.4em; }
+  .note { margin: 1.5rem 0 0 !important; font-size: 1rem !important; min-height: 1.4em; }
+
+  footer { text-align: center; padding: 0 1rem 3rem; font-size: 1.1rem; }
+
+  @keyframes pop  { from { transform: scale(0) rotate(-20deg); } }
+  @keyframes bob  { to { transform: rotate(2deg) translateY(-8px); } }
+  @keyframes sus  { 0%, 70%, 100% { transform: translate(-50%, -62%) rotate(8deg); } 80% { transform: translate(-50%, -70%) rotate(-6deg) scale(1.1); } 90% { transform: translate(-50%, -62%) rotate(12deg); } }
+  @keyframes spin { to { transform: translate(-50%, -62%) rotate(728deg) scale(1.2); } }
+  @keyframes wave { 50% { transform: translateY(-.12em) rotate(-4deg); } }
+  @keyframes nudge { 50% { transform: translate(-50%, 8px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: rotate(var(--r)); }
+  }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <main class="sticker">
+      <div class="face" role="img" aria-label="raised eyebrow">🤨</div>
+      <h1 class="bangers" aria-label="Hmm... Interested into me?">
+        <span class="l1" aria-hidden="true">Hmm...</span><br>
+        <span class="l2" aria-hidden="true">Interested into me?</span>
+      </h1>
+    </main>
+    <div class="scroll bangers">ok fine, scrol down 👇</div>
+  </section>
+
+  <section class="block">
+    <h2 class="bangers">My very serius CV 📄</h2>
+    <div class="grid">
+      <article class="card reveal">
+        <span class="emoji">🪪</span>
+        <span class="label bangers">Name</span>
+        <p>Biswas Nabeel Ahmed</p>
+        <small>3 names. 0 achivement. Balance is importent.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">🎂</span>
+        <span class="label bangers">Age</span>
+        <p>17</p>
+        <small>Too young for job, too old for cry for chips. I still cry for chips tho.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">📍</span>
+        <span class="label bangers">From</span>
+        <p>Dhaka</p>
+        <small>If u invite me i will reach in 5 minit. 3 hour if jam. There is always jam.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">🌱</span>
+        <span class="label bangers">Passion</span>
+        <p>Growwwwu</p>
+        <small>Stil loading... 12%</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">🎓</span>
+        <span class="label bangers">Education</span>
+        <p>Pash korsi vai etai onek 🙏</p>
+        <small>Marks? we dont talk about marks in this house.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">🛋️</span>
+        <span class="label bangers">Profession</span>
+        <p>Unemployed</p>
+        <small>Full time job. No salary, no leave, still i am tired somehow.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">💸</span>
+        <span class="label bangers">Income</span>
+        <p>Ho ho, Bekarrato kotipoti naki?</p>
+        <small>Current balance: 20 Taka.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">⏰</span>
+        <span class="label bangers">Daily routine</span>
+        <p>Not fixed</p>
+        <small>I wake up when i wake up. I sleep when phone is 1%.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">🧠</span>
+        <span class="label bangers">Skill</span>
+        <p>Professional Overthinker</p>
+        <small>U replied "ok" not "okay". I am thinking about it since tuesday.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">🎸</span>
+        <span class="label bangers">Hobby</span>
+        <p>Guitar</p>
+        <small>No, not <em>that</em> guitar 👀 The real one. Wood, 6 string, it make music. Get ur mind out of gutter, bhai.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">💧</span>
+        <span class="label bangers">Favourite food</span>
+        <p>Water</p>
+        <small>Free, zero calory, never cheated on me.</small>
+      </article>
+      <article class="card reveal">
+        <span class="emoji">💔</span>
+        <span class="label bangers">Relationship status</span>
+        <p>Single Since Birth</p>
+        <small>17 years undefeted 🏆 Nobody even try to take the title.</small>
+      </article>
+    </div>
+  </section>
+
+  <section class="block contact ask">
+    <h2 class="bangers">Ask me anything. Anonimusly 🕵️</h2>
+    <div class="sticker">
+      <p>I wont know its u. Pinky promise 🤞</p>
+      <form class="mailform askform">
+        <input type="text" name="website" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Ur question<textarea name="question" required maxlength="1000" rows="4" placeholder="Ask anything. Except my marks."></textarea></label>
+        <div class="btns"><button class="btn real" type="submit">Send anonimusly 🕵️</button></div>
+      </form>
+      <p class="askstatus status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="block contact">
+    <h2 class="bangers">Still intrested? 🤨</h2>
+    <div class="sticker">
+      <p>Wow. Ok. Nobody ever come this far. Drop me a mail:</p>
+      <p class="mail">contact@biswasnabeelahmed.com</p>
+      <!-- sends through FormSubmit (free, no backend); the first ever message triggers a one-time activation email -->
+      <form class="mailform" action="https://formsubmit.co/ajax/contact@biswasnabeelahmed.com" method="POST">
+        <input type="hidden" name="_subject" value="Someone is interested into you 🤨">
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Ur name<input name="name" required maxlength="100" placeholder="Ur good name?"></label>
+        <label>Ur email<input name="email" type="email" required maxlength="200" placeholder="So i can reply (maybe)"></label>
+        <label>Message<textarea name="message" required maxlength="3000" rows="4" placeholder="Say something nice. Or dont. I will overthink it anyway."></textarea></label>
+        <div class="btns">
+          <button class="btn real" type="submit">Send mail 📨</button>
+          <button class="btn runaway" type="button">Send me taka 💸</button>
+        </div>
+      </form>
+      <p class="status" aria-live="polite"></p>
+      <p class="note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>This website was maked insted of studying 📚</footer>
+
+  <script>
+    // split each headline line into letters so they wave one after another
+    let i = 0;
+    document.querySelectorAll('h1 > span').forEach(line => {
+      line.innerHTML = line.textContent.split(' ').map(word => '<span class="w">' +
+        [...word].map(c => `<span class="ch" style="animation-delay:${(i++) * 0.06}s">${c}</span>`).join('') +
+        '</span>').join(' ');
+    });
+
+    // click the face, it spins
+    const face = document.querySelector('.face');
+    face.addEventListener('click', () => {
+      face.classList.remove('spin'); void face.offsetWidth; face.classList.add('spin');
+    });
+    face.addEventListener('animationend', e => e.animationName === 'spin' && face.classList.remove('spin'));
+
+    // pop cards in when they scroll into view
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    document.querySelectorAll('.reveal').forEach((el, n) => { el.style.transitionDelay = (n % 3) * 90 + 'ms'; io.observe(el); });
+
+    // the taka button is too shy to be pressed
+    const shy = document.querySelector('.runaway'), note = document.querySelector('.note');
+    const lines = ['Hehe, no 😏', 'Ammu said dont take money from strangers', 'Too slow bhai', 'I overthinked it. still no.', 'Ok fine, try again 👀'];
+    let n = 0;
+    const flee = e => {
+      e.preventDefault();
+      const x = (Math.random() - .5) * Math.min(innerWidth * .6, 320);
+      const y = (Math.random() - .5) * 140;
+      shy.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random() - .5) * 30}deg)`;
+      note.textContent = lines[n++ % lines.length];
+    };
+    shy.addEventListener('pointerenter', flee);
+    shy.addEventListener('click', flee);
+
+    // send the form without leaving the page
+    const form = document.querySelector('.mailform:not(.askform)'), status = document.querySelector('.status:not(.askstatus)');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const send = form.querySelector('[type=submit]');
+      send.disabled = true; status.textContent = 'Sending... (overthinking evry word)';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json();
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
+        form.reset();
+        status.textContent = 'Sent! ✅ I will reply... evantually. Probly. Maybe.';
+      } catch (err) {
+        status.textContent = '😵 Not sended. Try again or mail contact@biswasnabeelahmed.com urself.';
+      }
+      send.disabled = false;
+    });
+
+    // anonymous questions go to a Google Sheet through an Apps Script web app (see google-apps-script.gs)
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyTVkdILbsajU0GOlYbIqvF_H6lEWvfVeSo6-w1ZFdZKN2-AzeSi_YFbT-vLOp43D8Big/exec'; // paste the web app URL (ends in /exec) here
+    const ask = document.querySelector('.askform'), askStatus = document.querySelector('.askstatus');
+    ask.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!SHEET_URL) { askStatus.textContent = 'Question box not ready yet. Come back later 🙏'; return; }
+      const send = ask.querySelector('[type=submit]');
+      send.disabled = true; askStatus.textContent = 'Sending... (hiding ur identity 🥸)';
+      try {
+        // form-encoded body keeps it a "simple" request, so no CORS preflight that Apps Script cant answer
+        const res = await fetch(SHEET_URL, { method: 'POST', body: new URLSearchParams(new FormData(ask)) });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+        ask.reset();
+        askStatus.textContent = 'Sent! ✅ I have no idea who u are 👀';
+      } catch (err) {
+        askStatus.textContent = '😵 Not sended. Try again pls.';
+      }
+      send.disabled = false;
+    });
+  </script>
+</body>
+</html>
