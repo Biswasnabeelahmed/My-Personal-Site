@@ -295,7 +295,7 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const send = form.querySelector('[type=submit]');
-      send.disabled = true; status.textContent = 'Sending... (overthinking evry word)';
+      send.disabled = true; status.textContent = 'Sending... (my pigeon is flying, pls wait 🕊️)';
       try {
         const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
         const data = await res.json();
